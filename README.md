@@ -163,6 +163,14 @@ Make sure the Ollama service is running locally at:
 http://localhost:11434
 ```
 
+If Ollama is not already running, start it in a separate terminal:
+
+```bash
+ollama serve
+```
+
+You can confirm that the model is installed with `ollama list`.
+
 The application uses the `llama3.2:1b` model by default.
 
 ### 5. Run the Application
