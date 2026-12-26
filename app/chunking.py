@@ -9,10 +9,10 @@ def create_chunks(pages, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
     Each chunk retains its original page number.
     """
 
-    if chunk_size <= 0:
-        raise ValueError("Chunk size must be greater than zero.")
+    if isinstance(chunk_size, bool) or not isinstance(chunk_size, int) or chunk_size <= 0:
+        raise ValueError("Chunk size must be a positive integer.")
 
-    if overlap < 0 or overlap >= chunk_size:
+    if isinstance(overlap, bool) or not isinstance(overlap, int) or overlap < 0 or overlap >= chunk_size:
         raise ValueError("Overlap must be non-negative and smaller than chunk size.")
 
     chunks = []
