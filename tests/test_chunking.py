@@ -46,6 +46,12 @@ def test_page_numbers_are_preserved():
     assert chunks[1]["page"] == 2
 
 
+@pytest.mark.parametrize("size, overlap", [(0, 0), (1.5, 0), (True, 0), (10, -1), (10, 1.5), (10, True)])
+def test_rejects_invalid_chunk_parameters(size, overlap):
+    with pytest.raises(ValueError):
+        create_chunks([{"page": 1, "text": "Example"}], chunk_size=size, overlap=overlap)
+
+
 def test_invalid_overlap():
     pages = [{"page": 1, "text": "Example content"}]
 
