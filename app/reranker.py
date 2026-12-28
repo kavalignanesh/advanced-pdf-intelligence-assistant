@@ -7,6 +7,9 @@ class Reranker:
         self.model = CrossEncoder(model_name)
 
     def rerank(self, question, documents, top_k=4):
+        if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
+            raise ValueError("top_k must be a positive integer.")
+
         if not documents:
             return []
 
