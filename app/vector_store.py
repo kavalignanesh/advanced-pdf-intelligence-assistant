@@ -61,9 +61,12 @@ class VectorStore:
                 "top_k must be greater than zero."
             )
 
+        if document_ids is not None and not document_ids:
+            return []
+
         where = None
 
-        if document_ids:
+        if document_ids is not None:
             where = {
                 "document_id": {"$in": document_ids}
             }
