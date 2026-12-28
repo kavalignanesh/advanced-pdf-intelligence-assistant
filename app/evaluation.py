@@ -22,9 +22,7 @@ def calculate_precision_at_k(retrieved_ids, relevant_ids, k):
     if not top_results:
         return 0.0
 
-    relevant_count = sum(
-        item in relevant_ids for item in top_results
-    )
+    relevant_count = len(set(top_results).intersection(relevant_ids))
 
     return relevant_count / k
 
@@ -38,11 +36,9 @@ def calculate_recall_at_k(retrieved_ids, relevant_ids, k):
 
     top_results = retrieved_ids[:k]
 
-    relevant_count = sum(
-        item in relevant_ids for item in top_results
-    )
+    relevant_count = len(set(top_results).intersection(relevant_ids))
 
-    return relevant_count / len(relevant_ids)
+    return relevant_count / len(set(relevant_ids))
 
 
 def calculate_mrr(retrieved_ids, relevant_ids):
